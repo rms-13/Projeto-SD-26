@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-PT" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Googol — pesquisa</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><a class="brand" href="/">googol<span>.</span></a><nav><a href="/stats">Estado do sistema</a></nav></header>
+<main><section class="hero"><p class="eyebrow">MOTOR DE PESQUISA DISTRIBUÍDO</p><h1>Encontra páginas<br>na Web.</h1>
+<form method="get" action="/" class="search"><input name="q" type="search" placeholder="Pesquisa por palavras…" th:value="${query}" autofocus><button>Pesquisar</button></form>
+<form method="post" action="/urls" class="add"><input name="url" type="url" placeholder="https://exemplo.pt" required><button class="secondary">Adicionar URL para indexação</button></form>
+<p class="notice" th:if="${notice}" th:text="${notice}"></p><p class="error-text" th:if="${error}" th:text="${error}"></p></section>
+<section class="results" th:if="${hits != null}"><p class="muted" th:text="${resultCount} + ' resultados — página ' + (${page}+1)"></p>
+<article class="result" th:each="hit : ${hits}"><a class="result-title" th:href="${hit.url}" th:text="${hit.title}" target="_blank" rel="noopener"></a><div class="url" th:text="${hit.url}"></div><p th:text="${hit.snippet}"></p><a class="backlink" th:href="@{/backlinks(url=${hit.url})}" th:text="'Ligações recebidas: ' + ${hit.incomingLinks}"></a></article>
+<div class="pager"><a th:if="${hasPrevious}" th:href="@{/(q=${query},page=${page-1})}">← Anterior</a><span></span><a th:if="${hasNext}" th:href="@{/(q=${query},page=${page+1})}">Seguinte →</a></div>
+</section><p class="footer-note">Submete uma página e o crawler seguirá as ligações que encontrar.</p></main></body></html>
